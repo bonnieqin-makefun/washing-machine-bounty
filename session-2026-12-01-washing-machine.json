@@ -11,8 +11,6 @@
     "browser"
   ],
   "handed_over": "This tool (Muse in a browser, running in StackBlitz WebContainers) keeps no session record the kit bundle command can read, so this session was written by hand from the work done.",
-  "started_at": "2026-12-01T13:57:00Z",
-  "ended_at": "2026-12-01T16:00:22.048Z",
   "messages": [
     {
       "role": "user",
