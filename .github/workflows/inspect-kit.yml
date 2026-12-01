@@ -8,24 +8,58 @@ jobs:
       - name: Download kit
         run: |
           curl -L -o kit.tar.gz https://make.fun/c/u-rainaaprilia-the-funniest-thing-your-washing-f35fe2c3/kit
-          ls -l kit.tar.gz
           mkdir kit && tar xzf kit.tar.gz -C kit
-      - name: Show run record schema
+      - name: Extract run record schema
         run: |
           F=$(find kit -name "makefun.mjs" | head -1)
-          echo ---WHY1---
-          grep -o '.\{0,120\}a gap system prompt has no why.\{0,500\}' "$F" | head -5
-          echo ---WHY2---
-          grep -o '.\{0,120\}marked none have no why.\{0,500\}' "$F" | head -5
-          echo ---RUNGAP---
-          grep -o '.\{0,80\}RunGap = .\{0,700\}' "$F" | head -5
-          echo ---SYSPROMPT-DEF---
-          grep -o '.\{0,80\}RunSystemPrompt = .\{0,700\}' "$F" | head -5
-          echo ---INSTR-DEF---
-          grep -o '.\{0,80\}RunInstructions = .\{0,700\}' "$F" | head -5
-          echo ---SHAPE---
-          grep -o '.\{0,80\}runRecordShape = .\{0,1500\}' "$F" | head -3
-          echo ---PARSEGAP---
-          grep -o '.\{0,80\}function parseGapSpec.\{0,900\}' "$F" | head -5
-          echo ---GAPWORDS---
-          grep -o '.\{0,80\}gapWords = .\{0,700\}' "$F" | head -5
+          python3 - "$F" <<'PY'
+          import sys
+          src = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+          print("FILE BYTES", len(src))
+          def show(title, needle, n=1400, before=0):
+              i = src.find(needle)
+              print("---" + title + "---")
+              if i < 0:
+                  print("NOT FOUND: " + needle)
+                  return
+              print(src[max(0, i-before):i+n])
+          show("RUNGAP", "RunGap = ")
+          show("SYSPROMPT", "RunSystemPrompt = ")
+          show("INSTR", "RunInstructions = ")
+          show("SHAPE", "runRecordShape = ", 2200)
+          show("GAPSAGREE", "function gapsAgree", 1600)
+          show("PARSEGAP", "function parseGapSpec", 1200)
+          show("GAPNOTE", "declaredGapNote", 900, before=200)
+          print("---NOWHY---")
+          i = src.find("has no why")
+          c = 0
+          while i >= 0 and c < 5:
+              print(repr(src[max(0, i-250):i+350])); c += 1
+              i = src.find("has no why", i+1)
+          if c == 0:
+              print("no occurrence of 'has no why'")
+          print("---MARKEDNONE---")
+          i = src.find("marked none")
+          c = 0
+          while i >= 0 and c < 5:
+              print(repr(src[max(0, i-250):i+350])); c += 1
+              i = src.find("marked none", i+1)
+          if c == 0:
+              print("no occurrence of 'marked none'")
+          print("---BUILD-SYSPROMPT---")
+          idx = 0
+          for _ in range(3):
+              i = src.find("system_prompt: {", idx)
+              if i < 0:
+                  break
+              print(src[i:i+700]); print("=====")
+              idx = i + 1
+          print("---GAPS-WRITE---")
+          idx = 0
+          for _ in range(3):
+              i = src.find("gaps:", idx)
+              if i < 0:
+                  break
+              print(repr(src[max(0, i-200):i+500])); print("=====")
+              idx = i + 1
+          PY
