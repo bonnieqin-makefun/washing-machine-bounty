@@ -49,7 +49,7 @@ async function main() {
   let subId = null;
   for (let i = 0; i < candidates.length; i++) {
     const th = candidates[i];
-    const entryMessage = sdk.formatEntryMessage({ competition: slug, repoUrl: repoUrl, commitSha: commitSha, transcriptsSha256: th, wallet: walletAddress, nonce: sdk.newEntryNonce(), issuedAt: new Date().toISOString() });
+    const entryMessage = ['make.fun entry v1', 'Domain: make.fun', 'Competition: ' + slug, 'Repo: ' + repoUrl, 'Commit: ' + commitSha, 'Transcripts: ' + th, 'Wallet: ' + walletAddress, 'Nonce: ' + sdk.newEntryNonce(), 'Issued At: ' + new Date().toISOString()].join(String.fromCharCode(10));
     console.log('ENTRY MESSAGE [' + i + ']:', JSON.stringify(entryMessage));
     const entrySig = sdk.signTextBase58({ privateKey: kp.secretKey }, entryMessage);
     console.log('ENTRY SIG [' + i + ']:', entrySig.slice(0, 20) + '...');
