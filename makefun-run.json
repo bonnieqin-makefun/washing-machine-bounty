@@ -25,8 +25,8 @@
   "context": [
     {
       "name": "session-2026-12-01-washing-machine.json",
-      "sha256": "b4f1e9e2856086cd6763c41a55e13b8b24884c568c5edce533747b6747066df9",
-      "bytes": 13649,
+      "sha256": "a67d7cd1483c6cb00305b1005502615717eed7ad4a8103dee833e4fe52f1e642",
+      "bytes": 13568,
       "role": "transcript",
       "kind": "session"
     }
