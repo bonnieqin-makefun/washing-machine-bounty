@@ -9,14 +9,23 @@ jobs:
         run: |
           curl -L -o kit.tar.gz https://make.fun/c/u-rainaaprilia-the-funniest-thing-your-washing-f35fe2c3/kit
           ls -l kit.tar.gz
-          tar tzf kit.tar.gz | head -60
           mkdir kit && tar xzf kit.tar.gz -C kit
-          find kit -maxdepth 3 -type f | head -60
-      - name: Show run record code
+      - name: Show run record schema
         run: |
-          F=$(find kit -name "makefun.mjs" | head -1); echo "CLI=$F"; wc -c "$F"
-          grep -o '.\{0,150\}gaps.\{0,250\}' "$F" | head -30
-          echo ---SYSTEM_PROMPT---
-          grep -o '.\{0,150\}system_prompt.\{0,250\}' "$F" | head -30
-          echo ---RUNRECORD---
-          grep -o '.\{0,150\}makefun-run.\{0,250\}' "$F" | head -30
+          F=$(find kit -name "makefun.mjs" | head -1)
+          echo ---WHY1---
+          grep -o '.\{0,120\}a gap system prompt has no why.\{0,500\}' "$F" | head -5
+          echo ---WHY2---
+          grep -o '.\{0,120\}marked none have no why.\{0,500\}' "$F" | head -5
+          echo ---RUNGAP---
+          grep -o '.\{0,80\}RunGap = .\{0,700\}' "$F" | head -5
+          echo ---SYSPROMPT-DEF---
+          grep -o '.\{0,80\}RunSystemPrompt = .\{0,700\}' "$F" | head -5
+          echo ---INSTR-DEF---
+          grep -o '.\{0,80\}RunInstructions = .\{0,700\}' "$F" | head -5
+          echo ---SHAPE---
+          grep -o '.\{0,80\}runRecordShape = .\{0,1500\}' "$F" | head -3
+          echo ---PARSEGAP---
+          grep -o '.\{0,80\}function parseGapSpec.\{0,900\}' "$F" | head -5
+          echo ---GAPWORDS---
+          grep -o '.\{0,80\}gapWords = .\{0,700\}' "$F" | head -5
