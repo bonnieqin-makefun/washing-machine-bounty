@@ -6,12 +6,13 @@ const nacl = require('tweetnacl');
 const ORIGIN = 'https://make.fun';
 async function main() {
   const cfg = JSON.parse(fs.readFileSync('submit-config.json', 'utf8'));
-  const slug = cfg.slug;
-  const repoUrl = cfg.repo_url;
+  const slug = 'u-rainaaprilia-the-funniest-thing-your-washing-f35fe2c3';
+  const repoUrl = 'https://github.com/bonnieqin-makefun/washing-machine-bounty';
   const commitSha = cfg.commit_sha;
   const walletAddress = cfg.wallet;
   const seed = Buffer.from(process.env.WALLET_SEED, 'hex');
   const kp = nacl.sign.keyPair.fromSeed(new Uint8Array(seed));
+  const signBase58 = (text) => bs58.encode(Buffer.from(nacl.sign.detached(new TextEncoder().encode(text), kp.secretKey)));
   const derived = bs58.encode(Buffer.from(kp.publicKey));
   console.log('derived wallet:', derived);
   if (derived !== walletAddress) { console.log('WALLET MISMATCH'); return; }
@@ -29,7 +30,7 @@ async function main() {
   if (!registered) {
     const wmsg = sdk.formatWalletMessage({ accountId: me.user.id, wallet: walletAddress, issuedAt: new Date().toISOString() });
     console.log('WALLET MESSAGE:', JSON.stringify(wmsg));
-    const wsig = sdk.signTextBase58({ privateKey: kp.secretKey }, wmsg);
+    const wsig = signBase58(wmsg);
     const regRes = await fetch(ORIGIN + '/api/me/wallets', { method: 'POST', headers: { 'x-api-key': apiKey, 'content-type': 'application/json' }, body: JSON.stringify({ message: wmsg, signature: wsig }) });
     console.log('REGISTER status:', regRes.status);
     const regBody = await regRes.text();
@@ -51,7 +52,7 @@ async function main() {
     const th = candidates[i];
     const entryMessage = ['make.fun entry v1', 'Domain: make.fun', 'Competition: ' + slug, 'Repo: ' + repoUrl, 'Commit: ' + commitSha, 'Transcripts: ' + th, 'Wallet: ' + walletAddress, 'Nonce: ' + sdk.newEntryNonce(), 'Issued At: ' + new Date().toISOString()].join(String.fromCharCode(10));
     console.log('ENTRY MESSAGE [' + i + ']:', JSON.stringify(entryMessage));
-    const entrySig = sdk.signTextBase58({ privateKey: kp.secretKey }, entryMessage);
+    const entrySig = signBase58(entryMessage);
     console.log('ENTRY SIG [' + i + ']:', entrySig.slice(0, 20) + '...');
     try { const v = await sdk.entryMessageVerify(entryMessage, entrySig, walletAddress); console.log('ENTRY VERIFY [' + i + ']:', v); } catch (e) { console.log('ENTRY VERIFY [' + i + '] error:', String(e).slice(0, 200)); }
     const form = new FormData();
