@@ -1,0 +1,18 @@
+name: Submit make.fun entry
+on:
+  workflow_dispatch:
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        run: npm install @makedotfun/sdk tweetnacl bs58
+      - name: Register wallet and submit entry
+        env:
+          MAKEFUN_API_KEY: ${{ secrets.MAKEFUN_API_KEY }}
+          WALLET_SEED: ${{ secrets.WALLET_SEED }}
+        run: node .github/scripts/submit-entry.cjs
