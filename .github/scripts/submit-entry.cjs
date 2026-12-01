@@ -62,7 +62,7 @@ async function main() {
     form.append('entry_message', entryMessage);
     form.append('entry_signature', entrySig);
     form.append('transcripts', new Blob([sessionBytes], { type: 'application/json' }), 'session-2026-12-01-washing-machine.json');
-    form.append('makefun-run.json', new Blob([runBytes], { type: 'application/json' }), 'makefun-run.json');
+    form.append('transcripts', new Blob([runBytes], { type: 'application/json' }), 'makefun-run.json');
     const subRes = await fetch(ORIGIN + '/api/competitions/' + slug + '/submissions', { method: 'POST', headers: { 'x-api-key': apiKey }, body: form });
     const subBody = await subRes.text();
     console.log('SUBMIT status [' + i + ']:', subRes.status);
