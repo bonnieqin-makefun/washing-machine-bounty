@@ -26,7 +26,7 @@
     {
       "name": "session-2026-12-01-washing-machine.json",
       "sha256": "c797f35897d5ed592058e7a3ec75f8d16d3b3cc3c2232c1317a3710c724f74a1",
-      "bytes": 13308,
+      "bytes": 13388,
       "role": "transcript",
       "kind": "session"
     }
