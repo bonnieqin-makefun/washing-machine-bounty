@@ -1,0 +1,13 @@
+name: test-makefun-post
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: POST empty to make.fun
+        run: |
+          echo POST-START
+          curl -s -i -X POST https://make.fun/api/me/wallets -H "Content-Type: application/json" -d '{}'; echo CURL_EXIT:$?
+          echo GET-START
+          curl -s -o /dev/null -w "GET-ME:%{http_code}\n" https://make.fun/api/me
