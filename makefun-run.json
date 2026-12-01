@@ -10,7 +10,7 @@
     "why": "This browser tool shows the agent no separate system-prompt file; the agent instructions arrive as the task assignment itself, which is recorded as the prompt."
   },
   "instructions": {
-    "status": "gap",
+    "status": "none",
     "why": "No separate instructions file was given; the bounty requirements were read at runtime from https://make.fun/api/competitions/u-rainaaprilia-the-funniest-thing-your-washing-f35fe2c3/requirements and https://make.fun/skill.md."
   },
   "mcp_servers": [],
